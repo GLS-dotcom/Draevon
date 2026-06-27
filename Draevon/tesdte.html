@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Draevon Hypercars | Tecnologia Extrema</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1, h2, h3, .logo-text, .nav-links a {
+            font-family: 'Orbitron', monospace;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff3a00;
+            border-radius: 4px;
+        }
+
+        /* Animated Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0a0a0a, #1a1a1a, #0f0f0f, #2a0a00);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 58, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #fff, #ff3a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-small {
+            font-size: 0.8rem;
+            color: #ff3a00;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ff3a00;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content {
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #ff3a00, #ff6a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeUp 1s ease-out;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeUp 1s ease-out 0.2s backwards;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid #ff3a00;
+            color: #ff3a00;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: 0.4s;
+            font-family: 'Orbitron', monospace;
+            animation: fadeUp 1s ease-out 0.4s backwards;
+        }
+        .btn:hover {
+            background: #ff3a00;
+            color: #050505;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 58, 0, 0.3);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .section-title span {
+            color: #ff3a00;
+            border-bottom: 3px solid #ff3a00;
+            padding-bottom: 5px;
+        }
+
+        /* Divisions */
+        .divisions {
+            padding: 80px 5%;
+            background: #0a0a0a;
+        }
+        .division-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .division-card {
+            background: linear-gradient(135deg, #111, #1a1a1a);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 180px;
+            border-left: 3px solid #ff3a00;
+            transition: 0.3s;
+        }
+        .division-card:hover {
+            transform: translateY(-5px);
+            background: #1f1f1f;
+        }
+        .division-card h3 {
+            color: #ff3a00;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .division-card p {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        /* Models Grid */
+        .models-section {
+            padding: 80px 5%;
+            background: #050505;
+        }
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .model-card {
+            background: #0f0f0f;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid #222;
+            position: relative;
+        }
+        .model-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff3a00;
+            box-shadow: 0 20px 35px rgba(255, 58, 0, 0.2);
+        }
+        .model-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff3a00;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        .model-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .model-card:hover .model-img {
+            transform: scale(1.03);
+        }
+        .model-info {
+            padding: 1.5rem;
+        }
+        .model-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            font-family: 'Orbitron', monospace;
+        }
+        .model-type {
+            color: #ff3a00;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .model-desc {
+            color: #bbb;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        .model-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            border-top: 1px solid #222;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+        .spec-item {
+            font-size: 0.75rem;
+        }
+        .spec-label {
+            color: #888;
+        }
+        .spec-value {
+            font-weight: bold;
+            color: #ff3a00;
+        }
+
+        /* Specs Highlight */
+        .tech-specs {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #0a0a0a, #000);
+        }
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .tech-card {
+            background: rgba(20,20,20,0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            width: 220px;
+            border: 1px solid #ff3a0030;
+        }
+        .tech-card i {
+            font-size: 2.5rem;
+            color: #ff3a00;
+            margin-bottom: 1rem;
+        }
+        .tech-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #010101;
+            padding: 50px 5% 30px;
+            border-top: 1px solid #ff3a0040;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        .footer-logo {
+            font-size: 1.5rem;
+            font-family: 'Orbitron', monospace;
+            font-weight: bold;
+        }
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .footer-links a:hover {
+            color: #ff3a00;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.75rem;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 260px;
+                background: #0a0a0a;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s;
+                gap: 2rem;
+                border-left: 2px solid #ff3a00;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .menu-icon {
+                display: block;
+                z-index: 1100;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-area">
+        <div class="logo-text">DRAEVON</div>
+        <div class="logo-small">HYPERCARS</div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#home">INÍCIO</a></li>
+        <li><a href="#divisions">DIVISÕES</a></li>
+        <li><a href="#models">MODELOS</a></li>
+        <li><a href="#tech">TECNOLOGIA</a></li>
+        <li><a href="#contact">CONTATO</a></li>
+    </ul>
+    <div class="menu-icon">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>DRAEVON HYPERCARS</h1>
+        <p>Tecnologia extrema + Design agressivo | Elétrico • Híbrido • Combustão Avançada</p>
+        <a href="#models" class="btn">CONHEÇA A LINHA</a>
+    </div>
+</section>
+
+<section id="divisions" class="divisions">
+    <h2 class="section-title"><span>DIVISÕES</span> DRAEVON</h2>
+    <div class="division-grid">
+        <div class="division-card"><h3>DRAEVON X</h3><p>Modelos extremos</p></div>
+        <div class="division-card"><h3>DRAEVON GT</h3><p>Luxo + Performance</p></div>
+        <div class="division-card"><h3>DRAEVON R</h3><p>Pista / Track-only</p></div>
+        <div class="division-card"><h3>DRAEVON NEO</h3><p>Elétricos Avançados</p></div>
+    </div>
+</section>
+
+<section id="models" class="models-section">
+    <h2 class="section-title"><span>LINHA</span> COMPLETA</h2>
+    <div class="models-grid">
+        <!-- 1. Vortex X -->
+        <div class="model-card"><div class="model-badge">Draevon X</div><img class="model-img" src="vortexx.png" alt="Vortex X"><div class="model-info"><h3 class="model-name">VORTEX X</h3><div class="model-type">⚡ 100% Elétrico</div><p class="model-desc">2.200 cv | 0-100 em 1.6s | 480 km/h. Vetorização de torque com IA.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Potência</span><br><span class="spec-value">2.200 cv</span></div><div class="spec-item"><span class="spec-label">0-100 km/h</span><br><span class="spec-value">1.6s</span></div><div class="spec-item"><span class="spec-label">Vel. Máx</span><br><span class="spec-value">480 km/h</span></div><div class="spec-item"><span class="spec-label">Destaque</span><br><span class="spec-value">IA + Torque Vectoring</span></div></div></div></div>
+
+        <!-- 2. Infernum GT -->
+        <div class="model-card"><div class="model-badge">Draevon GT</div><img class="model-img" src="infernumgt.png" alt="Infernum GT"><div class="model-info"><h3 class="model-name">INFERNUM GT</h3><div class="model-type">🔥 Híbrido V12 + Elétrico</div><p class="model-desc">1.800 cv | Design dragão/demônio | Cockpit estilo caça.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Potência</span><br><span class="spec-value">1.800 cv</span></div><div class="spec-item"><span class="spec-label">Motor</span><br><span class="spec-value">V12 + Elétrico</span></div><div class="spec-item"><span class="spec-label">Estilo</span><br><span class="spec-value">Brutalidade + Luxo</span></div></div></div></div>
+
+        <!-- 3. Aero Phantom -->
+        <div class="model-card"><div class="model-badge">Draevon R</div><img class="model-img" src="aerophantom.png" alt="Aero Phantom"><div class="model-info"><h3 class="model-name">AERO PHANTOM</h3><div class="model-type">🌪️ Track-only</div><p class="model-desc">Ultra-leve (fibra + grafeno) | Aerodinâmica ativa extrema.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Peso</span><br><span class="spec-value">1.150 kg</span></div><div class="spec-item"><span class="spec-label">Downforce</span><br><span class="spec-value">1.800 kg</span></div></div></div></div>
+
+        <!-- 4. NeuroBlade -->
+        <div class="model-card"><div class="model-badge">Draevon Neo</div><img class="model-img" src="neuroblade.png" alt="NeuroBlade"><div class="model-info"><h3 class="model-name">NEUROBLADE</h3><div class="model-type">🧠 Elétrico com IA Adaptativa</div><p class="model-desc">Aprende o estilo do motorista | Interior minimalista futurista.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">IA</span><br><span class="spec-value">Adaptativa</span></div><div class="spec-item"><span class="spec-label">Autonomia</span><br><span class="spec-value">750 km</span></div></div></div></div>
+
+        <!-- 5. Titan V12 -->
+        <div class="model-card"><div class="model-badge">Draevon GT</div><img class="model-img" src="titanv12.png" alt="Titan V12"><div class="model-info"><h3 class="model-name">TITAN V12</h3><div class="model-type">🔊 Combustão Pura V12 Biturbo</div><p class="model-desc">1.500 cv | Som absurdo para puristas.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Cilindros</span><br><span class="spec-value">V12 Biturbo</span></div><div class="spec-item"><span class="spec-label">Emoção</span><br><span class="spec-value">Analógica + Bruta</span></div></div></div></div>
+
+        <!-- 6. Eclipse -->
+        <div class="model-card"><div class="model-badge">Draevon X</div><img class="model-img" src="eclipse.png" alt="Eclipse"><div class="model-info"><h3 class="model-name">ECLIPSE</h3><div class="model-type">🌑 Híbrido Stealth</div><p class="model-desc">Cor muda de tonalidade | Modo silencioso total.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Tonalidade</span><br><span class="spec-value">Cromática</span></div><div class="spec-item"><span class="spec-label">Modo</span><br><span class="spec-value">Silencioso</span></div></div></div></div>
+
+        <!-- 7. Hyperion X -->
+        <div class="model-card"><div class="model-badge">Draevon Neo</div><img class="model-img" src="hyperionx.png" alt="Hyperion X"><div class="model-info"><h3 class="model-name">HYPERION X</h3><div class="model-type">🧪 Célula de Hidrogênio</div><p class="model-desc">Design alienígena | Futuro da mobilidade.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Energia</span><br><span class="spec-value">Hidrogênio</span></div><div class="spec-item"><span class="spec-label">Emissão</span><br><span class="spec-value">Zero</span></div></div></div></div>
+
+        <!-- 8. Ragnarok R -->
+        <div class="model-card"><div class="model-badge">Draevon R</div><img class="model-img" src="ragnarokr.png" alt="Ragnarok R"><div class="model-info"><h3 class="model-name">RAGNAROK R</h3><div class="model-type">🏁 Pista Extrema</div><p class="model-desc">2.500 cv | Sem limites eletrônicos | Carro mais insano da marca.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Potência</span><br><span class="spec-value">2.500 cv</span></div><div class="spec-item"><span class="spec-label">0-200 km/h</span><br><span class="spec-value">4.2s</span></div></div></div></div>
+
+        <!-- 9. Luxora -->
+        <div class="model-card"><div class="model-badge">Draevon GT</div><img class="model-img" src="luxora.png" alt="Luxora"><div class="model-info"><h3 class="model-name">LUXORA</h3><div class="model-type">💎 Hiper-Luxo</div><p class="model-desc">Interior: couro, cristal e ouro | Conforto + Velocidade.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Vel. Máx</span><br><span class="spec-value">380 km/h</span></div><div class="spec-item"><span class="spec-label">Luxo</span><br><span class="spec-value">Artesanal</span></div></div></div></div>
+
+        <!-- 10. X-01 Prototype -->
+        <div class="model-card"><div class="model-badge">Conceito</div><img class="model-img" src="x01.png" alt="X-01"><div class="model-info"><h3 class="model-name">X-01 PROTOTYPE</h3><div class="model-type">🧬 Experimental</div><p class="model-desc">Nunca vendido ao público. Testa tecnologias absurdas e futurísticas.</p><div class="model-specs"><div class="spec-item"><span class="spec-label">Status</span><br><span class="spec-value">Laboratório</span></div><div class="spec-item"><span class="spec-label">Tech</span><br><span class="spec-value">Classificada</span></div></div></div></div>
+    </div>
+</section>
+
+<section id="tech" class="tech-specs">
+    <h2 class="section-title"><span>TECNOLOGIA</span> EXTREMA</h2>
+    <div class="tech-grid">
+        <div class="tech-card"><i class="fas fa-microchip"></i><h4>IA ADAPTATIVA</h4><p>Aprendizado em tempo real</p></div>
+        <div class="tech-card"><i class="fas fa-bolt"></i><h4>VETORIZAÇÃO</h4><p>Torque inteligente</p></div>
+        <div class="tech-card"><i class="fas fa-wind"></i><h4>AERO ATIVA</h4><p>Downforce variável</p></div>
+        <div class="tech-card"><i class="fas fa-charging-station"></i><h4>HIDROGÊNIO</h4><p>Hyperion X</p></div>
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="footer-content">
+        <div class="footer-logo">DRAEVON HYPERCARS</div>
+        <div class="footer-links">
+            <a href="#">Configurador</a>
+            <a href="#">Showroom</a>
+            <a href="#">Imprensa</a>
+            <a href="#">Draevon X</a>
+        </div>
+        <div>
+            <i class="fab fa-instagram" style="margin:0 8px; cursor:pointer;"></i>
+            <i class="fab fa-youtube" style="margin:0 8px; cursor:pointer;"></i>
+            <i class="fab fa-x-twitter" style="margin:0 8px; cursor:pointer;"></i>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2026 DRAEVON MOTORS | Tecnologia extrema + Design agressivo | O futuro da hiperperformance.</p>
+    </div>
+</footer>
+
+<script>
+    const menuIcon = document.querySelector('.menu-icon');
+    const navLinks = document.querySelector('.nav-links');
+    menuIcon.addEventListener('click', () => navLinks.classList.toggle('active'));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+</script>
+</body>
+</html>

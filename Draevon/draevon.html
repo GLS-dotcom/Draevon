@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Draevon Hypercars | Tecnologia Extrema</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .logo-text, .nav-links a {
+            font-family: 'Orbitron', monospace;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff3a00;
+            border-radius: 4px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 58, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #fff, #ff3a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-small {
+            font-size: 0.8rem;
+            color: #ff3a00;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #ff3a00;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 0.3rem 0.8rem;
+            margin-left: 1rem;
+        }
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            outline: none;
+            font-size: 0.8rem;
+            width: 120px;
+        }
+        .search-container input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+        .search-container i {
+            color: #ff3a00;
+            cursor: pointer;
+        }
+
+        /* Compare Button */
+        .compare-btn {
+            background: #ff3a00;
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: 0.3s;
+        }
+        .compare-btn:hover {
+            background: #ff5500;
+            transform: scale(1.05);
+        }
+        .compare-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #111;
+            border-top: 1px solid #ff3a00;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 98;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .compare-bar.active {
+            transform: translateY(0);
+        }
+        .compare-items {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .compare-item {
+            background: #222;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .compare-item button {
+            background: none;
+            border: none;
+            color: #ff3a00;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .compare-compare-btn {
+            background: #ff3a00;
+            border: none;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #ff3a00, #ff6a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeUp 1s ease-out;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeUp 1s ease-out 0.2s backwards;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            border: 2px solid #ff3a00;
+            color: #ff3a00;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: 0.4s;
+            font-family: 'Orbitron', monospace;
+            animation: fadeUp 1s ease-out 0.4s backwards;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #ff3a00;
+            color: #050505;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 58, 0, 0.3);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .section-title span {
+            color: #ff3a00;
+            border-bottom: 3px solid #ff3a00;
+            padding-bottom: 5px;
+        }
+
+        /* Divisions */
+        .divisions {
+            padding: 80px 5%;
+            background: #0a0a0a;
+        }
+        .division-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .division-card {
+            background: linear-gradient(135deg, #111, #1a1a1a);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 180px;
+            border-left: 3px solid #ff3a00;
+            transition: 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .division-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .division-card:hover {
+            transform: translateY(-5px);
+            background: #1f1f1f;
+        }
+        .division-card h3 {
+            color: #ff3a00;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .division-card p {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        /* Models Grid */
+        .models-section {
+            padding: 80px 5%;
+            background: #050505;
+        }
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .model-card {
+            background: #0f0f0f;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid #222;
+            position: relative;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s;
+        }
+        .model-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .model-card:hover {
+            transform: translateY(-8px);
+            border-color: #ff3a00;
+            box-shadow: 0 20px 35px rgba(255, 58, 0, 0.2);
+        }
+        .model-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff3a00;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        .model-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .model-card:hover .model-img {
+            transform: scale(1.03);
+        }
+        .model-info {
+            padding: 1.5rem;
+        }
+        .model-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            font-family: 'Orbitron', monospace;
+        }
+        .model-type {
+            color: #ff3a00;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .model-desc {
+            color: #bbb;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        .model-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            border-top: 1px solid #222;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+        .spec-item {
+            font-size: 0.75rem;
+        }
+        .spec-label {
+            color: #888;
+        }
+        .spec-value {
+            font-weight: bold;
+            color: #ff3a00;
+        }
+        .compare-icon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0,0,0,0.7);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            z-index: 2;
+            transition: 0.3s;
+        }
+        .compare-icon:hover {
+            background: #ff3a00;
+        }
+
+        /* Special Card (Bugatti) */
+        .bugatti-card {
+            border: 2px solid #c9a03d;
+            position: relative;
+            overflow: hidden;
+        }
+        .bugatti-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 160, 61, 0.2), transparent);
+            transition: 0.5s;
+        }
+        .bugatti-card:hover::before {
+            left: 100%;
+        }
+        .bugatti-badge {
+            background: #c9a03d;
+            color: #0a0a0a;
+        }
+        .bugatti-name {
+            color: #c9a03d;
+        }
+
+        /* Compare Modal */
+        .compare-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+        .compare-modal.active {
+            display: flex;
+        }
+        .compare-modal-content {
+            max-width: 1200px;
+            width: 100%;
+            background: #0a0a0a;
+            border-radius: 24px;
+            padding: 2rem;
+            position: relative;
+        }
+        .compare-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+        }
+        .compare-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .compare-card {
+            background: #111;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid #333;
+        }
+        .compare-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ff3a00;
+        }
+        .compare-card p {
+            margin: 0.5rem 0;
+            color: #ccc;
+        }
+        .compare-card .spec-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #222;
+        }
+
+        /* Testimonials Carousel */
+        .testimonials-section {
+            padding: 80px 5%;
+            background: #0a0a0a;
+        }
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .testimonial-card {
+            min-width: 100%;
+            padding: 2rem;
+            background: #111;
+            border-radius: 24px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+        .testimonial-card i {
+            font-size: 3rem;
+            color: #ff3a00;
+            margin-bottom: 1rem;
+        }
+        .testimonial-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #ccc;
+        }
+        .testimonial-card h4 {
+            color: #ff3a00;
+            margin-bottom: 0.3rem;
+        }
+        .testimonial-card span {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #ff3a00;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: white;
+            z-index: 10;
+        }
+        .carousel-btn.prev {
+            left: -50px;
+        }
+        .carousel-btn.next {
+            right: -50px;
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dot.active {
+            background: #ff3a00;
+            width: 20px;
+            border-radius: 10px;
+        }
+        @media (max-width: 768px) {
+            .carousel-btn.prev { left: 0; }
+            .carousel-btn.next { right: 0; }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: #222;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #ff3a00;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Model Detail Page */
+        .model-detail-page {
+            background: #000;
+        }
+        .model-detail-hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        .model-detail-hero video, .model-detail-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .model-detail-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 1;
+        }
+        .model-detail-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 5% 10%;
+        }
+        .model-detail-content h1 {
+            font-size: 5rem;
+            font-family: 'Orbitron', monospace;
+            margin-bottom: 1rem;
+        }
+        .model-detail-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            padding: 80px 5%;
+            background: #0a0a0a;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #111;
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #222;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff3a00;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #ff3a00;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background: #ff5500;
+            transform: translateY(-2px);
+        }
+
+        /* ========== TOURBILLON SCROLL-DRIVEN VIDEO CORRIGIDO ========== */
+        .tourbillon-scroll-container {
+            position: relative;
+            background: #000;
+        }
+        
+        .video-chapter {
+            position: relative;
+        }
+        
+        .sticky-video {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+            z-index: 10;
+        }
+        
+        .sticky-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-overlay-dark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .text-card {
+            position: absolute;
+            z-index: 2;
+            left: 5%;
+            bottom: 10%;
+            max-width: 480px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            padding: 1.8rem;
+            border: 1px solid rgba(201, 160, 61, 0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .text-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .text-card h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #c9a03d;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .text-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e0e0e0;
+        }
+        
+        .text-card .spec-badge {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(201, 160, 61, 0.3);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.8rem;
+        }
+        
+        .text-card .spec-badge span {
+            color: #c9a03d;
+        }
+        
+        /* Spacer que controla a duração do scroll baseado no vídeo */
+        .video-spacer {
+            height: 0;
+            transition: height 0.1s;
+            background: transparent;
+        }
+        
+        /* Progress indicator */
+        .chapter-progress {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 3px;
+            height: 100px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            z-index: 100;
+        }
+        
+        .chapter-progress-fill {
+            width: 100%;
+            height: 0%;
+            background: #c9a03d;
+            border-radius: 3px;
+            transition: height 0.05s;
+        }
+        
+        .chapter-indicator {
+            position: fixed;
+            bottom: 140px;
+            right: 25px;
+            font-size: 0.7rem;
+            color: #c9a03d;
+            font-family: monospace;
+            z-index: 100;
+            background: rgba(0,0,0,0.5);
+            padding: 4px 8px;
+            border-radius: 20px;
+        }
+        
+        .feature-section {
+            padding: 100px 5%;
+            background: #0a0a0a;
+        }
+        .feature-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+        .feature-subtitle {
+            font-size: 1.1rem;
+            color: #aaa;
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+        .feature-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .feature-img {
+            width: 100%;
+            border-radius: 16px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        .specs-table {
+            background: #111;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #222;
+            margin-bottom: 2rem;
+        }
+        .specs-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid #222;
+        }
+        .specs-label {
+            padding: 1rem 1.5rem;
+            background: #0a0a0a;
+            color: #888;
+            font-weight: 500;
+        }
+        .specs-value {
+            padding: 1rem 1.5rem;
+            color: #fff;
+        }
+        .v16-giant {
+            font-size: 8rem;
+            font-family: 'Playfair Display', serif;
+            color: #c9a03d;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        /* Tech Specs */
+        .tech-specs {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #0a0a0a, #000);
+        }
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .tech-card {
+            background: rgba(20,20,20,0.6);
+            backdrop-filter: blur(12px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            width: 220px;
+            border: 1px solid rgba(255, 58, 0, 0.2);
+            transition: 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .tech-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .tech-card:hover {
+            border-color: #ff3a00;
+            transform: translateY(-5px);
+        }
+        .tech-card i {
+            font-size: 2.5rem;
+            color: #ff3a00;
+            margin-bottom: 1rem;
+        }
+        .tech-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #010101;
+            padding: 50px 5% 30px;
+            border-top: 1px solid #ff3a0040;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        .footer-logo {
+            font-size: 1.5rem;
+            font-family: 'Orbitron', monospace;
+            font-weight: bold;
+        }
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .footer-links a:hover {
+            color: #ff3a00;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.75rem;
+            color: #555;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff3a00;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            z-index: 99;
+            box-shadow: 0 4px 15px rgba(255, 58, 0, 0.3);
+        }
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: #ff5500;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 260px;
+                background: #0a0a0a;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.4s;
+                gap: 2rem;
+                border-left: 2px solid #ff3a00;
+            }
+            .nav-links.active {
+                right: 0;
+            }
+            .menu-icon {
+                display: block;
+                z-index: 1100;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+            .text-card {
+                left: 5%;
+                right: 5%;
+                bottom: 10%;
+                max-width: none;
+            }
+            .feature-grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .v16-giant {
+                font-size: 4rem;
+            }
+            .model-detail-content h1 {
+                font-size: 2.5rem;
+            }
+            .compare-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-area" onclick="scrollToHome()">
+        <div class="logo-text">DRAEVON</div>
+        <div class="logo-small">HYPERCARS</div>
+    </div>
+    <ul class="nav-links">
+        <li><a onclick="scrollToHome()">INÍCIO</a></li>
+        <li><a onclick="scrollToDivisions()">DIVISÕES</a></li>
+        <li><a onclick="scrollToModels()">MODELOS</a></li>
+        <li><a onclick="scrollToTech()">TECNOLOGIA</a></li>
+        <li><a onclick="scrollToContact()">CONTATO</a></li>
+    </ul>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar modelo..." onkeyup="filterModels()">
+        <i class="fas fa-search" onclick="filterModels()"></i>
+    </div>
+    <button class="compare-btn" onclick="openCompareModal()"><i class="fas fa-chart-simple"></i> Comparar (<span id="compareCount">0</span>)</button>
+    <div class="menu-icon">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <video class="hero-video" autoplay loop muted playsinline preload="auto">
+        <source src="ragnarok.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>DRAEVON HYPERCARS</h1>
+        <p>Tecnologia extrema + Design agressivo | Elétrico • Híbrido • Combustão Avançada</p>
+        <button class="btn" onclick="scrollToModels()">CONHEÇA A LINHA</button>
+    </div>
+</section>
+
+<section id="divisions" class="divisions">
+    <h2 class="section-title"><span>DIVISÕES</span> DRAEVON</h2>
+    <div class="division-grid" id="divisionGrid">
+        <div class="division-card"><h3>DRAEVON X</h3><p>Modelos extremos</p></div>
+        <div class="division-card"><h3>DRAEVON GT</h3><p>Luxo + Performance</p></div>
+        <div class="division-card"><h3>DRAEVON R</h3><p>Pista / Track-only</p></div>
+        <div class="division-card"><h3>DRAEVON NEO</h3><p>Elétricos Avançados</p></div>
+    </div>
+</section>
+
+<section id="models" class="models-section">
+    <h2 class="section-title"><span>LINHA</span> COMPLETA</h2>
+    <div class="models-grid" id="modelsGrid"></div>
+</section>
+
+<!-- Compare Bar -->
+<div id="compareBar" class="compare-bar">
+    <div class="compare-items" id="compareItems"></div>
+    <button class="compare-compare-btn" onclick="openCompareModal()">Comparar modelos</button>
+</div>
+
+<!-- Compare Modal -->
+<div id="compareModal" class="compare-modal">
+    <div class="compare-modal-content">
+        <span class="compare-modal-close" onclick="closeCompareModal()">&times;</span>
+        <h2 style="text-align: center;">Comparador de Modelos</h2>
+        <div id="compareTable" class="compare-table"></div>
+    </div>
+</div>
+
+<!-- Testimonials Carousel -->
+<section class="testimonials-section">
+    <h2 class="section-title"><span>DEPOIMENTOS</span> DE CLIENTES</h2>
+    <div class="carousel-container">
+        <button class="carousel-btn prev" onclick="prevTestimonial()">❮</button>
+        <div class="carousel-track" id="carouselTrack">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right"></i>
+                <p>"O Vortex X é simplesmente absurdo! A aceleração é instantânea e a tecnologia de IA faz toda diferença. Melhor hipercarro que já dirigi."</p>
+                <h4>Rodrigo Almeida</h4>
+                <span>Proprietário - Vortex X</span>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right"></i>
+                <p>"O design do Infernum GT é de outro mundo. O som do V12 combinado com os motores elétricos cria uma experiência única. Recomendo!"</p>
+                <h4>Mariana Costa</h4>
+                <span>Proprietária - Infernum GT</span>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right"></i>
+                <p>"Fiz test drive do Ragnarok R e fiquei sem palavras. 2.500 cv é algo que você tem que sentir para acreditar. Carro insano!"</p>
+                <h4>Carlos Eduardo</h4>
+                <span>Cliente VIP</span>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right"></i>
+                <p>"A Draevon elevou o padrão dos hipercarros. O Luxora combina luxo e performance como nenhum outro. Orgulho de ser brasileiro!"</p>
+                <h4>Ana Beatriz</h4>
+                <span>Proprietária - Luxora</span>
+            </div>
+        </div>
+        <button class="carousel-btn next" onclick="nextTestimonial()">❯</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+</section>
+
+<div id="detailContainer"></div>
+
+<section id="contact" class="contact-section">
+    <h2 class="section-title"><span>FALE</span> CONOSCO</h2>
+    <div class="contact-form" id="contactForm">
+        <div class="form-group">
+            <input type="text" id="name" placeholder="Seu nome" required>
+        </div>
+        <div class="form-group">
+            <input type="email" id="email" placeholder="Seu e-mail" required>
+        </div>
+        <div class="form-group">
+            <select id="interest">
+                <option value="">Interesse em...</option>
+                <option value="test-drive">Agendar Test Drive</option>
+                <option value="configurador">Configurar um modelo</option>
+                <option value="info">Solicitar informações</option>
+                <option value="showroom">Visitar Showroom</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <textarea id="message" placeholder="Sua mensagem"></textarea>
+        </div>
+        <button class="submit-btn" onclick="sendContact()">Enviar mensagem</button>
+        <div id="formMessage" style="margin-top: 1rem; text-align: center;"></div>
+    </div>
+</section>
+
+<section id="tech" class="tech-specs">
+    <h2 class="section-title"><span>TECNOLOGIA</span> EXTREMA</h2>
+    <div class="tech-grid">
+        <div class="tech-card"><i class="fas fa-microchip"></i><h4>IA ADAPTATIVA</h4><p>Aprendizado em tempo real</p></div>
+        <div class="tech-card"><i class="fas fa-bolt"></i><h4>VETORIZAÇÃO</h4><p>Torque inteligente</p></div>
+        <div class="tech-card"><i class="fas fa-wind"></i><h4>AERO ATIVA</h4><p>Downforce variável</p></div>
+        <div class="tech-card"><i class="fas fa-charging-station"></i><h4>HIDROGÊNIO</h4><p>Hyperion X</p></div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">DRAEVON HYPERCARS</div>
+        <div class="footer-links">
+            <a onclick="scrollToModels()">Configurador</a>
+            <a onclick="scrollToModels()">Showroom</a>
+            <a href="#">Imprensa</a>
+            <a href="#">Draevon X</a>
+            <a onclick="scrollToContact()">Contato</a>
+        </div>
+        <div>
+            <i class="fab fa-instagram" style="margin:0 8px; cursor:pointer;"></i>
+            <i class="fab fa-youtube" style="margin:0 8px; cursor:pointer;"></i>
+            <i class="fab fa-x-twitter" style="margin:0 8px; cursor:pointer;"></i>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2026 DRAEVON MOTORS | Tecnologia extrema + Design agressivo | O futuro da hiperperformance.</p>
+    </div>
+</footer>
+
+<button id="backToTop" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img id="modalImage" src="" alt="Ampliada">
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    // Modelos Draevon
+    const draevonModels = [
+        { name: "VORTEX X", badge: "Draevon X", type: "⚡ 100% Elétrico", desc: "2.200 cv | 0-100 em 1.6s | 480 km/h", specs: [["Potência", "2.200 cv"], ["0-100", "1.6s"], ["Vel. Máx", "480 km/h"], ["Torque", "2.400 Nm"], ["Bateria", "120 kWh"], ["Autonomia", "650 km"]], longDesc: "O Vortex X representa o ápice da engenharia elétrica. Com 2.200 cv e aceleração de 0-100 km/h em apenas 1.6 segundos, este hipercarro redefine os limites da física.", video: "vortex.mp4" },
+        { name: "INFERNUM GT", badge: "Draevon GT", type: "🔥 Híbrido V12 + Elétrico", desc: "1.800 cv | Design dragão/demônio", specs: [["Potência", "1.800 cv"], ["Motor", "V12 + Elétrico"], ["0-100", "2.1s"], ["Vel. Máx", "440 km/h"]], longDesc: "Inspirado em dragões e demônios, o Infernum GT combina um V12 biturbo com motores elétricos para entregar 1.800 cv.", video: "infernum.mp4" },
+        { name: "AERO PHANTOM", badge: "Draevon R", type: "🌪️ Track-only", desc: "Ultra-leve fibra + grafeno", specs: [["Peso", "1.150 kg"], ["Downforce", "1.800 kg"], ["0-200", "5.8s"]], longDesc: "Desenvolvido exclusivamente para track days, o Aero Phantom utiliza fibra de carbono e grafeno para alcançar peso recorde.", video: "aerophantom.mp4" },
+        { name: "NEUROBLADE", badge: "Draevon Neo", type: "🧠 Elétrico com IA", desc: "IA adaptativa | 750km autonomia", specs: [["IA", "Adaptativa"], ["Autonomia", "750 km"], ["Potência", "1.500 cv"]], longDesc: "O NeuroBlade é mais que um carro, é um parceiro de pilotagem. Sua IA adaptativa aprende seu estilo de direção.", video: "neuroblade.mp4" },
+        { name: "TITAN V12", badge: "Draevon GT", type: "🔊 Combustão Pura", desc: "V12 Biturbo | 1.500 cv", specs: [["V12", "1.500 cv"], ["Som", "Emocional"], ["0-100", "2.4s"]], longDesc: "Para os puristas que amam o ronco de um motor de combustão, o Titan V12 entrega 1.500 cv com um som que arrepia.", video: "titan.mp4" },
+        { name: "ECLIPSE", badge: "Draevon X", type: "🌑 Híbrido Stealth", desc: "Pintura cromática", specs: [["Tonalidade", "Cromática"], ["Modo", "Silencioso"], ["Potência", "1.200 cv"]], longDesc: "O Eclipse é o hipercarro mais enigmático da linha. Sua pintura cromática muda de cor conforme a luz incidente.", video: "eclipse.mp4" },
+        { name: "HYPERION X", badge: "Draevon Neo", type: "🧪 Célula Hidrogênio", desc: "Zero emissões", specs: [["Hidrogênio", "1.200 km"], ["Emissão", "Zero"], ["Potência", "1.800 cv"]], longDesc: "Com célula de hidrogênio, o Hyperion X representa o futuro da mobilidade sustentável.", video: "hyperion.mp4" },
+        { name: "RAGNAROK R", badge: "Draevon R", type: "🏁 Pista Extrema", desc: "2.500 cv | Sem limites", specs: [["Potência", "2.500 cv"], ["0-200", "4.2s"], ["Downforce", "2.200 kg"]], longDesc: "O Ragnarok R é o hipercarro mais extremo já criado. Com 2.500 cv e sem limites eletrônicos.", video: "ragnarok.mp4" },
+        { name: "LUXORA", badge: "Draevon GT", type: "💎 Hiper-Luxo", desc: "Couro, cristal e ouro", specs: [["Vel. Máx", "380 km/h"], ["Luxo", "Artesanal"], ["Edição", "50 unidades"]], longDesc: "O Luxora é para quem não abre mão do requinte. Interior revestido em couro premium, cristais e detalhes em ouro.", video: "luxora.mp4" },
+        { name: "X-01 PROTOTYPE", badge: "Conceito", type: "🧬 Experimental", desc: "Tecnologias absurdas", specs: [["Status", "Laboratório"], ["Tech", "Classificada"]], longDesc: "O X-01 é o protótipo onde testamos todas as tecnologias que virão no futuro.", video: "x01.mp4" }
+    ];
+
+    // Variáveis
+    let compareList = [];
+    let currentTestimonial = 0;
+    let chapters = [];
+
+    // Toast Notification
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Compare Functions
+    function addToCompare(modelName) {
+        if (compareList.includes(modelName)) {
+            showToast(`${modelName} já está no comparador`);
+            return;
+        }
+        if (compareList.length >= 3) {
+            showToast('Você pode comparar no máximo 3 modelos');
+            return;
+        }
+        compareList.push(modelName);
+        updateCompareBar();
+        showToast(`${modelName} adicionado ao comparador`);
+    }
+
+    function removeFromCompare(modelName) {
+        compareList = compareList.filter(m => m !== modelName);
+        updateCompareBar();
+        showToast(`${modelName} removido do comparador`);
+    }
+
+    function updateCompareBar() {
+        const bar = document.getElementById('compareBar');
+        const itemsDiv = document.getElementById('compareItems');
+        const countSpan = document.getElementById('compareCount');
+        
+        countSpan.textContent = compareList.length;
+        
+        if (compareList.length > 0) {
+            bar.classList.add('active');
+            itemsDiv.innerHTML = compareList.map(name => `
+                <div class="compare-item">
+                    ${name}
+                    <button onclick="removeFromCompare('${name}')">&times;</button>
+                </div>
+            `).join('');
+        } else {
+            bar.classList.remove('active');
+        }
+    }
+
+    function openCompareModal() {
+        if (compareList.length < 2) {
+            showToast('Selecione pelo menos 2 modelos para comparar');
+            return;
+        }
+        
+        const modal = document.getElementById('compareModal');
+        const tableDiv = document.getElementById('compareTable');
+        const models = draevonModels.filter(m => compareList.includes(m.name));
+        
+        tableDiv.innerHTML = models.map(model => `
+            <div class="compare-card">
+                <h3>${model.name}</h3>
+                <p>${model.type}</p>
+                ${model.specs.map(spec => `
+                    <div class="spec-line">
+                        <span>${spec[0]}:</span>
+                        <span style="color: #ff3a00;">${spec[1]}</span>
+                    </div>
+                `).join('')}
+            </div>
+        `).join('');
+        
+        modal.classList.add('active');
+    }
+
+    function closeCompareModal() {
+        document.getElementById('compareModal').classList.remove('active');
+    }
+
+    // Carousel Functions
+    function updateCarousel() {
+        const track = document.getElementById('carouselTrack');
+        const dots = document.getElementById('carouselDots');
+        const total = document.querySelectorAll('.testimonial-card').length;
+        
+        track.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+        
+        dots.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('div');
+            dot.className = `dot ${i === currentTestimonial ? 'active' : ''}`;
+            dot.onclick = () => {
+                currentTestimonial = i;
+                updateCarousel();
+            };
+            dots.appendChild(dot);
+        }
+    }
+
+    function prevTestimonial() {
+        const total = document.querySelectorAll('.testimonial-card').length;
+        currentTestimonial = (currentTestimonial - 1 + total) % total;
+        updateCarousel();
+    }
+
+    function nextTestimonial() {
+        const total = document.querySelectorAll('.testimonial-card').length;
+        currentTestimonial = (currentTestimonial + 1) % total;
+        updateCarousel();
+    }
+
+    // Model Detail
+    function showModelDetail(index) {
+        const model = draevonModels[index];
+        const container = document.getElementById('detailContainer');
+        
+        container.innerHTML = `
+            <div class="model-detail-page">
+                <div class="model-detail-hero">
+                    <video autoplay loop muted playsinline style="width:100%; height:100%; object-fit:cover;">
+                        <source src="${model.video}" type="video/mp4">
+                    </video>
+                    <div class="model-detail-hero-overlay"></div>
+                    <div class="model-detail-content">
+                        <h1>${model.name}</h1>
+                        <p>${model.longDesc}</p>
+                        <button class="btn" onclick="document.getElementById('detailContainer').innerHTML = ''; history.pushState(null, '', '#');" style="margin-top: 2rem;">← Voltar aos modelos</button>
+                    </div>
+                </div>
+                <div class="feature-section" style="background: #0a0a0a;">
+                    <div style="max-width: 1400px; margin: 0 auto;">
+                        <h2 class="feature-title">Especificações Técnicas</h2>
+                        <div class="specs-table">
+                            ${model.specs.map(spec => `<div class="specs-row"><div class="specs-label">${spec[0]}</div><div class="specs-value">${spec[1]}</div></div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        setTimeout(() => container.scrollIntoView({ behavior: 'smooth' }), 100);
+        history.pushState(null, '', `#model-${index}`);
+    }
+
+    // ========== TOURBILLON COM SCROLL SCRUBBER FUNCIONANDO ==========
+    function showBugattiTourbillon() {
+        const container = document.getElementById('detailContainer');
+        
+        // Dados dos capítulos
+        const chapterData = [
+            {
+                title: "DISTINCTLY BUGATTI",
+                text: "Instantly recognizable. The TOURBILLON draws upon 115 years of BUGATTI design DNA to evolve the 'Forme Follows Performance' philosophy into a new era. These are entirely new proportions, but unmistakably BUGATTI.",
+                specs: ["✧ 115 anos de legado", "✧ Nova filosofia de design"],
+                videoUrl: "https://bugatti.imgix.net/6763385aed6f98152f573b1b/tourbillon-modelpage-02-scrollvideo-desktop.mp4"
+            },
+            {
+                title: "UNMISTAKABLE POWER",
+                text: "The addition of three electric motors, contributing an extra 800 HP, completes the next-generation BUGATTI powertrain, enhancing and enabling the emotional essence of the naturally aspirated V16 engine.",
+                specs: ["⚡ 800 cv elétricos", "🔥 1.000 cv V16", "💪 1.800 cv total"],
+                videoUrl: "https://bugatti.imgix.net/67633c1ced6f98152f576348/tourbillon-modelpage-electric_motor_desktop.mp4"
+            },
+            {
+                title: "MASTER OF THE AIR",
+                text: "Inspired by the majestic peregrine falcon, the TOURBILLON's streamlined profile is at once geared for incredible speed and immense downforce. Meticulously designed, TOURBILLON can even achieve its top speed without the need for a raised rear wing.",
+                specs: ["🦅 Inspirado no falcão peregrino", "🌪️ Downforce otimizado"],
+                videoUrl: "https://bugatti.imgix.net/67633b33ed6f98152f57623e/tourbillon-modelpage-aerodynamics_desktop.mp4"
+            }
+        ];
+        
+        // Gerar HTML dos capítulos
+        let chaptersHtml = '';
+        for (let i = 0; i < chapterData.length; i++) {
+            chaptersHtml += `
+                <div class="video-chapter" id="chapter-${i}">
+                    <div class="sticky-video">
+                        <video id="video-${i}" muted playsinline preload="auto">
+                            <source src="${chapterData[i].videoUrl}" type="video/mp4">
+                        </video>
+                        <div class="video-overlay-dark"></div>
+                        <div class="text-card" id="text-${i}">
+                            <h2>${chapterData[i].title}</h2>
+                            <p>${chapterData[i].text}</p>
+                            <div class="spec-badge">
+                                ${chapterData[i].specs.map(s => `<span>${s}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-spacer" id="spacer-${i}"></div>
+                </div>
+            `;
+        }
+        
+        container.innerHTML = `
+            <div class="tourbillon-scroll-container">
+                <!-- HERO DO TOURBILLON -->
+                <div style="height: 100vh; position: relative; overflow: hidden;">
+                    <video autoplay loop muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+                        <source src="https://bugatti.imgix.net/677e5545dfc8a22d8949804e/tourbillon-hero-2025-hero-landscape.mp4" type="video/mp4">
+                    </video>
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%); z-index: 1;"></div>
+                    <div style="position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 5% 10%;">
+                        <div style="color: #c9a03d; font-size: 0.9rem; letter-spacing: 4px; margin-bottom: 1rem;">POUR L'ÉTERNITÉ</div>
+                        <h1 style="font-size: 5rem; font-family: 'Playfair Display', serif; color: #fff; margin-bottom: 1rem;">TOURBILLON</h1>
+                        <p style="font-size: 1.2rem; max-width: 600px; line-height: 1.5;">Conceived from a blank canvas, the TOURBILLON converges the immediate torque and flexibility of electric motors with the spine-tingling emotion of a naturally aspirated V16 engine.</p>
+                    </div>
+                </div>
+                
+                ${chaptersHtml}
+                
+                <!-- SEÇÃO: EIGHT-EYE LAYOUT -->
+                <div class="feature-section">
+                    <div style="max-width: 1400px; margin: 0 auto;">
+                        <h2 class="feature-title">Eight-Eye Layout</h2>
+                        <p class="feature-subtitle">Slimline LED technology reimagines the recognizable 'eight-eye' BUGATTI visual identity, angled further downwards to enhance the TOURBILLON's low and wide proportions.</p>
+                        <div class="feature-grid-2">
+                            <img src="https://bugatti.imgix.net/67475f22a32ff125e1a83414/tourbillon-modelpage-studio-25_crop2.jpg?w=800" class="feature-img" onclick="openModal(this.src)">
+                            <img src="https://bugatti.imgix.net/67475f3fa32ff125e1a8341a/tourbillon-modelpage-studio-29_crop2.jpg?w=800" class="feature-img" onclick="openModal(this.src)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO: V16 ENGINE -->
+                <div class="feature-section" style="background: #050505; text-align: center;">
+                    <div style="max-width: 1400px; margin: 0 auto;">
+                        <div class="v16-giant">V16</div>
+                        <p style="max-width: 800px; margin: 0 auto 2rem; color: #aaa; font-size: 1.1rem; line-height: 1.6;">This next-generation Bugatti hyper sports car is powered by an all-new 8.3-liter naturally aspirated V16 engine – engineered with the help of Cosworth – paired with a front e-Axle with two electric motors and one electric motor mounted at the rear axle.</p>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO: ESPECIFICAÇÕES -->
+                <div class="feature-section" style="background: #0a0a0a;">
+                    <div style="max-width: 1400px; margin: 0 auto;">
+                        <h2 class="feature-title">Performance</h2>
+                        <div class="specs-table">
+                            <div class="specs-row"><div class="specs-label">0–100 km/h</div><div class="specs-value">2.0 s</div></div>
+                            <div class="specs-row"><div class="specs-label">0–200 km/h</div><div class="specs-value">&lt;5 s</div></div>
+                            <div class="specs-row"><div class="specs-label">0–300 km/h</div><div class="specs-value">&lt;10 s</div></div>
+                            <div class="specs-row"><div class="specs-label">0–400 km/h</div><div class="specs-value">&lt;25 s</div></div>
+                            <div class="specs-row"><div class="specs-label">Maximum speed</div><div class="specs-value">380 km/h (445 km/h with Speed Key)</div></div>
+                            <div class="specs-row"><div class="specs-label">Power output</div><div class="specs-value">1,800 hp (1,000 hp V16 + 800 hp electric)</div></div>
+                            <div class="specs-row"><div class="specs-label">Mass (DIN)</div><div class="specs-value">&lt;1,995 kg</div></div>
+                            <div class="specs-row"><div class="specs-label">Electric-only range (WLTP)</div><div class="specs-value">&gt;60 km</div></div>
+                        </div>
+                        
+                        <h3 style="margin: 2rem 0 1rem;">Dimensions</h3>
+                        <div class="specs-table">
+                            <div class="specs-row"><div class="specs-label">Length</div><div class="specs-value">4,671 mm</div></div>
+                            <div class="specs-row"><div class="specs-label">Width</div><div class="specs-value">2,051 mm (2,165 mm with mirrors)</div></div>
+                            <div class="specs-row"><div class="specs-label">Height</div><div class="specs-value">1,189 mm</div></div>
+                            <div class="specs-row"><div class="specs-label">Wheelbase</div><div class="specs-value">2,740 mm</div></div>
+                        </div>
+
+                        <div style="text-align: center; margin-top: 3rem;">
+                            <button class="btn" onclick="document.getElementById('detailContainer').innerHTML = ''; history.pushState(null, '', '#');" style="border-color: #c9a03d; color: #c9a03d;">← Voltar aos modelos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Inicializar os capítulos com scroll scrubber
+        setTimeout(() => {
+            initializeTourbillonChapters(chapterData.length);
+        }, 100);
+        
+        setTimeout(() => {
+            container.scrollIntoView({ behavior: 'smooth' });
+        }, 200);
+        
+        history.pushState(null, '', '#bugatti-tourbillon');
+    }
+    
+    function initializeTourbillonChapters(totalChapters) {
+        for (let i = 0; i < totalChapters; i++) {
+            const video = document.getElementById(`video-${i}`);
+            const spacer = document.getElementById(`spacer-${i}`);
+            const textCard = document.getElementById(`text-${i}`);
+            
+            if (video && spacer) {
+                // Pausar o vídeo
+                video.pause();
+                
+                // Quando o vídeo carregar, calcular a altura do spacer
+                const setSpacerHeight = () => {
+                    if (video.duration && !isNaN(video.duration)) {
+                        // Cada segundo de vídeo = 150vh de scroll (para dar tempo de ver o vídeo todo)
+                        const scrollHeight = video.duration * 150;
+                        spacer.style.height = `${scrollHeight}vh`;
+                        console.log(`Capítulo ${i}: duração ${video.duration}s, spacer altura ${scrollHeight}vh`);
+                    }
+                };
+                
+                if (video.readyState >= 1) {
+                    setSpacerHeight();
+                } else {
+                    video.addEventListener('loadedmetadata', setSpacerHeight);
+                }
+                
+                // Configurar o scrubber
+                setupVideoScrubber(video, spacer, textCard, i);
+            }
+        }
+        
+        // Adicionar indicador de progresso
+        addTourbillonProgressIndicator();
+    }
+    
+    function setupVideoScrubber(video, spacerElement, textCard, chapterIndex) {
+        if (!video || !spacerElement) return;
+        
+        function updateVideoProgress() {
+            if (!spacerElement || !video) return;
+            
+            const rect = spacerElement.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            // Calcular quanto da seção já foi rolada
+            let progress = 0;
+            const spacerTop = rect.top;
+            const spacerHeight = rect.height;
+            
+            if (spacerTop <= 0 && spacerTop + spacerHeight > 0) {
+                // Já passou do topo, calcular quanto rolou
+                const scrolled = Math.abs(spacerTop);
+                progress = Math.min(1, scrolled / spacerHeight);
+            } else if (spacerTop > 0) {
+                // Ainda não chegou
+                progress = 0;
+            } else if (spacerTop + spacerHeight <= 0) {
+                // Já passou completamente
+                progress = 1;
+            }
+            
+            // Atualizar o tempo do vídeo baseado no progresso
+            if (video.duration && !isNaN(video.duration)) {
+                const newTime = progress * video.duration;
+                if (!isNaN(newTime) && Math.abs(video.currentTime - newTime) > 0.02) {
+                    video.currentTime = newTime;
+                }
+            }
+            
+            // Controlar visibilidade do texto
+            if (textCard) {
+                if (progress > 0.05 && progress < 0.95) {
+                    textCard.classList.add('visible');
+                    textCard.style.opacity = Math.min(1, progress * 1.5);
+                    textCard.style.transform = `translateY(${20 - progress * 20}px)`;
+                } else if (progress >= 0.95) {
+                    textCard.classList.add('visible');
+                    textCard.style.opacity = '1';
+                } else {
+                    textCard.classList.remove('visible');
+                    textCard.style.opacity = '0';
+                }
+            }
+            
+            // Atualizar indicador de progresso
+            updateTourbillonProgress(chapterIndex, progress);
+        }
+        
+        // Adicionar listeners
+        window.addEventListener('scroll', updateVideoProgress);
+        window.addEventListener('resize', updateVideoProgress);
+        updateVideoProgress();
+    }
+    
+    function addTourbillonProgressIndicator() {
+        const existingProgress = document.querySelector('.chapter-progress');
+        if (existingProgress) existingProgress.remove();
+        const existingIndicator = document.querySelector('.chapter-indicator');
+        if (existingIndicator) existingIndicator.remove();
+        
+        const progressDiv = document.createElement('div');
+        progressDiv.className = 'chapter-progress';
+        progressDiv.innerHTML = '<div class="chapter-progress-fill"></div>';
+        document.body.appendChild(progressDiv);
+        
+        const indicatorDiv = document.createElement('div');
+        indicatorDiv.className = 'chapter-indicator';
+        indicatorDiv.innerHTML = 'Capítulo 1/3';
+        document.body.appendChild(indicatorDiv);
+    }
+    
+    function updateTourbillonProgress(chapterIndex, progress) {
+        const fill = document.querySelector('.chapter-progress-fill');
+        const indicator = document.querySelector('.chapter-indicator');
+        
+        if (fill) {
+            fill.style.height = `${progress * 100}%`;
+        }
+        
+        if (indicator) {
+            indicator.innerHTML = `Capítulo ${chapterIndex + 1}/3 - ${Math.round(progress * 100)}%`;
+        }
+    }
+
+    function renderModels() {
+        const grid = document.getElementById('modelsGrid');
+        
+        grid.innerHTML = draevonModels.map((model, index) => `
+            <div class="model-card" onclick="showModelDetail(${index})" data-name="${model.name.toLowerCase()}">
+                <div class="compare-icon" onclick="event.stopPropagation(); addToCompare('${model.name}')"><i class="fas fa-chart-simple"></i> Comparar</div>
+                <div class="model-badge">${model.badge}</div>
+                <img class="model-img" src="${model.name.toLowerCase().replace(/ /g, '')}.png" alt="${model.name}" onerror="this.src='https://placehold.co/600x400/1a1a1a/ff3a00?text=${model.name}'">
+                <div class="model-info">
+                    <h3 class="model-name">${model.name}</h3>
+                    <div class="model-type">${model.type}</div>
+                    <p class="model-desc">${model.desc}</p>
+                    <div class="model-specs">
+                        ${model.specs.slice(0, 2).map(spec => `<div class="spec-item"><span class="spec-label">${spec[0]}</span><br><span class="spec-value">${spec[1]}</span></div>`).join('')}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        // Adicionar o card especial do Bugatti Tourbillon
+        const specialCard = document.createElement('div');
+        specialCard.className = 'model-card bugatti-card';
+        specialCard.onclick = () => showBugattiTourbillon();
+        specialCard.innerHTML = `
+            <div class="model-badge bugatti-badge">Edição Especial</div>
+            <img class="model-img" src="https://bugatti.imgix.net/6733871ced9d56f31c5f0182/bugatti-tourbillon-card.jpg?w=600" alt="BUGATTI TOURBILLON" style="object-fit: cover;">
+            <div class="model-info">
+                <h3 class="model-name bugatti-name">BUGATTI TOURBILLON</h3>
+                <div class="model-type">🏆 Lenda Francesa</div>
+                <p class="model-desc">V16 Híbrido | 1.800 cv | 0-100 em 2.0s | Obra-prima da engenharia</p>
+                <div class="model-specs">
+                    <div class="spec-item"><span class="spec-label">Motor</span><br><span class="spec-value">V16 + 3 Elétricos</span></div>
+                    <div class="spec-item"><span class="spec-label">Potência</span><br><span class="spec-value">1.800 cv</span></div>
+                </div>
+            </div>
+        `;
+        grid.appendChild(specialCard);
+        
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '50px' });
+        
+        document.querySelectorAll('.model-card, .division-card, .tech-card').forEach(el => observer.observe(el));
+    }
+
+    function filterModels() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const cards = document.querySelectorAll('#modelsGrid .model-card');
+        cards.forEach(card => {
+            const name = card.getAttribute('data-name') || card.querySelector('.model-name')?.innerText.toLowerCase();
+            if (name && name.includes(searchTerm)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function sendContact() {
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const msgDiv = document.getElementById('formMessage');
+        
+        if (!name || !email) {
+            msgDiv.innerHTML = '<span style="color: #ff3a00;">Por favor, preencha nome e e-mail.</span>';
+            return;
+        }
+        
+        msgDiv.innerHTML = '<span style="color: #4caf50;">Mensagem enviada! Entraremos em contato em breve.</span>';
+        document.getElementById('contactForm').reset();
+        setTimeout(() => msgDiv.innerHTML = '', 3000);
+    }
+    
+    function openModal(src) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        modal.classList.add('active');
+        modalImg.src = src;
+    }
+    
+    function closeModal() {
+        document.getElementById('imageModal').classList.remove('active');
+    }
+    
+    function scrollToHome() { document.getElementById('home').scrollIntoView({ behavior: 'smooth' }); clearDetail(); }
+    function scrollToDivisions() { document.getElementById('divisions').scrollIntoView({ behavior: 'smooth' }); clearDetail(); }
+    function scrollToModels() { document.getElementById('models').scrollIntoView({ behavior: 'smooth' }); clearDetail(); }
+    function scrollToTech() { document.getElementById('tech').scrollIntoView({ behavior: 'smooth' }); clearDetail(); }
+    function scrollToContact() { document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); clearDetail(); }
+    function clearDetail() { document.getElementById('detailContainer').innerHTML = ''; history.pushState(null, '', '#'); }
+    
+    // Menu mobile
+    const menuIcon = document.querySelector('.menu-icon');
+    const navLinks = document.querySelector('.nav-links');
+    menuIcon.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        menuIcon.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            menuIcon.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+    });
+    
+    // Back to top
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        backBtn.style.display = window.scrollY > 500 ? 'flex' : 'none';
+    });
+    backBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); clearDetail(); });
+    
+    // Expor funções globalmente
+    window.showModelDetail = showModelDetail;
+    window.showBugattiTourbillon = showBugattiTourbillon;
+    window.addToCompare = addToCompare;
+    window.removeFromCompare = removeFromCompare;
+    window.openCompareModal = openCompareModal;
+    window.closeCompareModal = closeCompareModal;
+    window.prevTestimonial = prevTestimonial;
+    window.nextTestimonial = nextTestimonial;
+    window.filterModels = filterModels;
+    window.sendContact = sendContact;
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.scrollToHome = scrollToHome;
+    window.scrollToDivisions = scrollToDivisions;
+    window.scrollToModels = scrollToModels;
+    window.scrollToTech = scrollToTech;
+    window.scrollToContact = scrollToContact;
+    
+    renderModels();
+    updateCarousel();
+</script>
+</body>
+</html>
